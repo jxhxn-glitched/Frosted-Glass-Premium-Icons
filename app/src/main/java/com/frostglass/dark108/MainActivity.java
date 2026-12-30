@@ -45,13 +45,13 @@ public final class MainActivity extends Activity {
         eyebrow.setLetterSpacing(0.18f);
         page.addView(eyebrow);
 
-        TextView title = text("Frosted Glass Icons", 28, TEXT);
+        TextView title = text("Frosted Glass Premium Icons", 28, TEXT);
         title.setGravity(Gravity.CENTER);
         title.setPadding(0, dp(10), 0, dp(8));
         page.addView(title);
 
         TextView subtitle = text(
-                "A dark glass finish for your home screen.",
+                "A complete dark glass icon set for your home screen.",
                 15, MUTED);
         subtitle.setGravity(Gravity.CENTER);
         page.addView(subtitle);
@@ -71,7 +71,7 @@ public final class MainActivity extends Activity {
 
         addStep(details, "1", "Long-press an empty area on your home screen.");
         addStep(details, "2", "Open Home settings, then General.");
-        addStep(details, "3", "Choose Icon pack and select Frosted Glass Icons.");
+        addStep(details, "3", "Choose Icon pack and select Frosted Glass Premium Icons.");
 
         TextView note = text(
                 "Some launchers use different menus. Icon-pack support "

@@ -2,92 +2,131 @@ package com.frostglass.dark108;
 
 import android.app.Activity;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.Gravity;
-import android.view.View;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
+import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
-public class MainActivity extends Activity {
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private boolean infoShown = false;
+/**
+ * Small, native help screen for the icon pack.
+ *
+ * The launcher reads icon definitions from appfilter.xml. This activity
+ * only explains how to apply the pack; it does not apply icons itself.
+ */
+public final class MainActivity extends Activity {
+
+    private static final int BACKGROUND = Color.rgb(12, 14, 18);
+    private static final int SURFACE = Color.rgb(25, 29, 36);
+    private static final int TEXT = Color.rgb(239, 242, 247);
+    private static final int MUTED = Color.rgb(174, 183, 196);
+    private static final int ACCENT = Color.rgb(151, 211, 230);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().setStatusBarColor(BACKGROUND);
+        getWindow().setNavigationBarColor(BACKGROUND);
+        getWindow().getDecorView().setSystemUiVisibility(0);
 
-        WebView intro = new WebView(this);
-        intro.setBackgroundColor(Color.BLACK);
-        intro.setVerticalScrollBarEnabled(false);
-        intro.setHorizontalScrollBarEnabled(false);
-        intro.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        intro.setWebViewClient(new WebViewClient());
-        intro.loadUrl("file:///android_asset/intro.html");
-        intro.setOnTouchListener((v, e) -> {
-            showInfo();
-            return true;
-        });
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(BACKGROUND);
 
-        setContentView(intro);
-        handler.postDelayed(this::showInfo, 6500);
-    }
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(24), dp(32), dp(24), dp(28));
+        page.setGravity(Gravity.CENTER_HORIZONTAL);
+        scroll.addView(page);
 
-    private void showInfo() {
-        if (infoShown) {
-            return;
-        }
-        infoShown = true;
-        handler.removeCallbacksAndMessages(null);
+        TextView eyebrow = text("ICON PACK", 12, ACCENT);
+        eyebrow.setLetterSpacing(0.18f);
+        page.addView(eyebrow);
 
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setGravity(Gravity.CENTER);
-        layout.setBackgroundColor(Color.parseColor("#0B0F17"));
-        layout.setPadding(64, 64, 64, 64);
-
-        TextView title = new TextView(this);
-        title.setText("Frosted HD Dark 2 IconPack");
-        title.setTextSize(20);
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(24);
-        title.setTypeface(null, Typeface.BOLD);
+        TextView title = text("Frosted Glass Icons", 28, TEXT);
         title.setGravity(Gravity.CENTER);
+        title.setPadding(0, dp(10), 0, dp(8));
+        page.addView(title);
 
-        TextView credit = new TextView(this);
-        credit.setText("from G1itched");
-        credit.setTextColor(Color.parseColor("#7DD3FC"));
-        credit.setTextSize(14);
-        credit.setGravity(Gravity.CENTER);
+        TextView subtitle = text(
+                "A dark glass finish for your home screen.",
+                15, MUTED);
+        subtitle.setGravity(Gravity.CENTER);
+        page.addView(subtitle);
 
-        TextView body = new TextView(this);
-        body.setText("\nHow to apply in Lawnchair:\n\n"
-                + "1. Long-press your Lawnchair home screen\n"
-                + "2. Tap Home settings -> General -> Icon pack\n"
-                + "3. Select Frosted HD Dark 2 IconPack\n\n"
-                + "120 custom icons plus automatic frosted-glass masking for the remaining apps.\n\n"
-                + "For a custom icon: long-press an app -> Edit -> tap its icon -> choose Frosted HD Dark 2 IconPack.");
-        body.setTextColor(Color.parseColor("#CBD5E1"));
-        body.setTextSize(15);
-        body.setLineSpacing(8f, 1.15f);
-        body.setGravity(Gravity.CENTER);
+        LinearLayout details = new LinearLayout(this);
+        details.setOrientation(LinearLayout.VERTICAL);
+        details.setPadding(dp(18), dp(18), dp(18), dp(18));
+        details.setBackgroundColor(SURFACE);
+        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardParams.topMargin = dp(28);
+        page.addView(details, cardParams);
 
-        layout.addView(title);
-        layout.addView(credit);
-        layout.addView(body);
+        TextView section = text("Apply with Lawnchair", 18, TEXT);
+        details.addView(section);
 
-        layout.setAlpha(0f);
-        setContentView(layout);
-        layout.animate().alpha(1f).setDuration(450).start();
+        addStep(details, "1", "Long-press an empty area on your home screen.");
+        addStep(details, "2", "Open Home settings, then General.");
+        addStep(details, "3", "Choose Icon pack and select Frosted Glass Icons.");
+
+        TextView note = text(
+                "Some launchers use different menus. Icon-pack support "
+                + "depends on the launcher version.",
+                13, MUTED);
+        LinearLayout.LayoutParams noteParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        noteParams.topMargin = dp(18);
+        details.addView(note, noteParams);
+
+        TextView footer = text(
+                "120 icons • Community launcher mappings",
+                12, MUTED);
+        footer.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams footerParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        footerParams.topMargin = dp(24);
+        page.addView(footer, footerParams);
+
+        Button close = new Button(this);
+        close.setText("Close");
+        close.setTextColor(BACKGROUND);
+        close.setBackgroundTintList(
+                android.content.res.ColorStateList.valueOf(ACCENT));
+        LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        buttonParams.topMargin = dp(20);
+        page.addView(close, buttonParams);
+        close.setOnClickListener(view -> finish());
+
+        setContentView(scroll);
     }
 
-    @Override
-    protected void onDestroy() {
-        handler.removeCallbacksAndMessages(null);
-        super.onDestroy();
+    private void addStep(LinearLayout parent, String number, String message) {
+        TextView step = text(number + "   " + message, 14, MUTED);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = dp(16);
+        parent.addView(step, params);
+    }
+
+    private TextView text(String value, float size, int color) {
+        TextView view = new TextView(this);
+        view.setText(value);
+        view.setTextSize(size);
+        view.setTextColor(color);
+        view.setGravity(Gravity.CENTER_VERTICAL);
+        return view;
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 }

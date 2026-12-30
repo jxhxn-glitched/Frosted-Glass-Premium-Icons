@@ -58,7 +58,21 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Testing record
 
-Record only tests that were actually performed. For each device/launcher test, note:
+### User-reported manual test — 30 December 2026
+
+The maintainer reported that the development APK installed and opened successfully on an Android phone. The maintainer also reported that the icon pack was applied to the home screen and that the visible frosted-glass icons appeared as expected. A supplied home-screen screenshot shows the pack applied, including dock icons.
+
+- Device model and exact Android build: not recorded.
+- Launcher name and exact version: not independently confirmed in the evidence.
+- App installation and launch: reported successful.
+- Home-screen icon application: reported successful; screenshot supplied.
+- Individual verification of all 120 icons: not performed.
+- Separate exhaustive test of fallback masking across unmapped apps: not performed.
+- Result: initial manual smoke test passed, with the limitations above.
+
+This is a user-reported test, not an independent lab test. Do not extend the result to other launchers or devices without further evidence.
+
+For future device/launcher tests, note:
 - Device model and Android version
 - Launcher name and exact version
 - Whether the pack appears in the launcher's icon-pack picker

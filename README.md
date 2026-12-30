@@ -6,7 +6,7 @@ This repository contains the Android app, icon artwork, launcher mappings and bu
 
 ## Development build
 
-This branch contains work toward version 2.1.0. A basic manual smoke test has been reported on one Android phone; broader device and launcher coverage has not been completed.
+This branch prepares a new package identity for version 2.1.0. It is a separate app listing, not an update to the earlier package. A basic manual smoke test has been reported on one Android phone; broader device and launcher coverage has not been completed.
 
 - 120 icon resources
 - 311 app and activity component mappings
@@ -17,7 +17,7 @@ This branch contains work toward version 2.1.0. A basic manual smoke test has be
 
 | Item | Value |
 |---|---|
-| Application ID | `com.frostglass.dark108` |
+| Application ID | `com.gl1tched.frostedglassicons` |
 | Version | 2.1.0 (version code 7) |
 | Minimum Android | Android 7.0 (API 24) |
 | Target SDK | 34 |

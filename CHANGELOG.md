@@ -2,8 +2,9 @@
 
 ## 2.1.0 — development
 
+- Renamed the app to Frosted Glass Premium Icons.
+- Kept the entire icon pack free; no paid tier, subscription or in-app purchase is included.
 - Replaced the WebView intro with a native Android help screen.
-- Updated the visible app name to Frosted Glass Icons.
 - Kept the existing application ID to avoid treating this build as a different installed app.
 - Retained the existing icon resources and launcher component mappings.
 - Increased the version code for the development build.

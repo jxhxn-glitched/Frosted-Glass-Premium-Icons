@@ -1,15 +1,18 @@
-# Frosted Glass Icons
+# Frosted Glass Premium Icons
 
-An Android icon pack with a dark, frosted-glass look. This repository contains the Android app, icon artwork, launcher mappings and build scripts.
+A free Android icon pack with a dark, frosted-glass look. The name describes the visual style; every included icon and feature is free to use. There are no paid tiers, subscriptions, in-app purchases or locked features.
 
-## Current development build
+This repository contains the Android app, icon artwork, launcher mappings and build scripts.
 
-This branch contains work toward version 2.1.0. It is a development build and has not yet been tested on a range of devices or launchers.
+## Development build
+
+This branch contains work toward version 2.1.0. It is a development build and has not yet been tested across a range of devices and launchers.
 
 - 120 icon resources
 - 311 app and activity component mappings
 - Icon masking for apps without a dedicated icon
 - Native Android help screen
+- No billing or payment code
 - No Android permissions declared in the app manifest
 
 | Item | Value |
@@ -41,7 +44,7 @@ Lawnchair is the reference launcher for the instructions in the app:
 
 1. Long-press an empty area on the home screen.
 2. Open **Home settings → General → Icon pack**.
-3. Select **Frosted Glass Icons**.
+3. Select **Frosted Glass Premium Icons**.
 
 Other launchers handle icon packs differently. See [launcher compatibility notes](docs/LAUNCHER-COMPATIBILITY.md) before reporting a launcher as supported.
 

@@ -1,4 +1,4 @@
-package com.frostglass.dark108;
+package com.gl1tched.frostedglassicons;
 
 import android.app.Activity;
 import android.graphics.Color;

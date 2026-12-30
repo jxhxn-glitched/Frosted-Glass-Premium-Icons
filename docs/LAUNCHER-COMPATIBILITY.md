@@ -6,7 +6,7 @@ This document distinguishes launcher formats declared by the APK from launchers 
 
 The manifest advertises several launcher theme and icon-picker intent actions. These declarations help compatible launchers discover an icon pack, but they do not prove that every launcher using a similar action can apply this pack correctly.
 
-**Verified device/launcher test results have not yet been recorded for this development branch.** Do not treat the launcher names below as confirmed compatibility claims until a maintainer records a successful test.
+**One user-reported manual smoke test has been recorded below.** It does not establish broad compatibility or verify every declared launcher.
 
 ## Declared launcher actions
 
@@ -53,6 +53,18 @@ For each real test, add a row with:
 | Evidence | Screenshot and date of test |
 
 Do not mark a launcher as tested based only on its intent filter or on another icon pack's compatibility list.
+
+## User-reported manual smoke test — 30 December 2026
+
+The maintainer reported installing and opening the development APK, then applying the icon pack to an Android home screen. A supplied screenshot shows frosted-glass icons applied, including dock icons. The exact device model, Android build, launcher version, and app-by-app coverage were not recorded. Treat this as a successful initial smoke test only; it is not independent verification of all 120 icons or all fallback masks.
+
+| Check | Reported result |
+| --- | --- |
+| APK installed and app opened | Pass |
+| Icon pack applied to home screen | Pass; screenshot supplied |
+| Individual check of all 120 icons | Not performed |
+| Full fallback-mask coverage | Not independently verified |
+| Other launchers | Not tested in this record |
 
 ## Current development baseline
 

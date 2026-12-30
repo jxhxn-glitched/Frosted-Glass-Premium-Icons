@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - rebuild/frosted-icons
+      - release/new-package-identity
   pull_request:
     branches:
       - main

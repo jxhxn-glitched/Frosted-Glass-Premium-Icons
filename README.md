@@ -22,6 +22,18 @@ This branch contains work toward version 2.1.0. It is a development build and ha
 | Minimum Android | Android 7.0 (API 24) |
 | Target SDK | 34 |
 
+## Maintenance and validation
+
+See the [developer guide](docs/DEVELOPER-GUIDE.md) for the project architecture, mapping format, testing records and release-signing notes.
+
+Run the resource validator before building:
+
+```sh
+python3 scripts/validate_icon_pack.py
+```
+
+The GitHub Actions workflow runs this validation before compiling the debug APK.
+
 ## Build
 
 Requirements: JDK 17, Android SDK 34 and Gradle 8.7.

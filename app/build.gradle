@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+def signingStorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+def signingStorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+
 android {
     namespace 'com.gl1tched.frostedglassicons'
     compileSdk 34
@@ -14,12 +17,26 @@ android {
         versionName "2.1.0"
     }
 
+    signingConfigs {
+        if (signingStorePath && signingStorePassword) {
+            release {
+                storeFile file(signingStorePath)
+                storePassword signingStorePassword
+                keyAlias 'frostedglass'
+                keyPassword signingStorePassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled false
         }
         release {
             minifyEnabled false
+            if (signingStorePath && signingStorePassword) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 

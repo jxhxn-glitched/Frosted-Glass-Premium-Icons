@@ -6,7 +6,7 @@ This repository contains the Android app, icon artwork, launcher mappings and bu
 
 ## Development build
 
-This branch contains work toward version 2.1.0. It is a development build and has not yet been tested across a range of devices and launchers.
+This branch contains work toward version 2.1.0. A basic manual smoke test has been reported on one Android phone; broader device and launcher coverage has not been completed.
 
 - 120 icon resources
 - 311 app and activity component mappings

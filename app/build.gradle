@@ -3,14 +3,14 @@ plugins {
 }
 
 android {
-    namespace 'com.frostglass.dark108'
+    namespace 'com.gl1tched.frostedglassicons'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.frostglass.dark108"
+        applicationId "com.gl1tched.frostedglassicons"
         minSdk 24
         targetSdk 34
-        versionCode 7
+        versionCode 1
         versionName "2.1.0"
     }
 

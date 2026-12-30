@@ -1,106 +1,104 @@
-<p align="center">
-  <img src="docs/icon.png" width="128" alt="Frosted HD Dark 2 IconPack icon">
-</p>
+# Frosted HD Dark 2 IconPack
 
-<h1 align="center">Frosted HD Dark 2 IconPack</h1>
+A dark frosted-glass icon pack for Android. This repository contains the app source, icon resources, launcher mappings, and build files.
 
-<p align="center">120 frosted-glass icons for Lawnchair and compatible launchers.</p>
+![Icon pack preview](docs/preview.png)
 
-<p align="center">
-  <img alt="120 icons" src="https://img.shields.io/badge/icons-120-7DD3FC">
-  <img alt="Min SDK 24" src="https://img.shields.io/badge/minSdk-24-0B0F17">
-  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7DD3FC">
-</p>
+## Contents
 
-![Frosted HD Dark 2 icon preview](docs/preview.png)
+- 120 icons in `app/src/main/res/drawable-nodpi/`
+- 311 app and activity mappings
+- Icon masking for apps that do not have a dedicated icon
+- An intro screen with instructions for applying the pack
+- No declared Android permissions, network access, ads, or analytics
 
-## What's inside
-
-- **120 custom frosted-glass icons** in `drawable-nodpi`.
-- **311 app and activity mappings** for common system, Google, social, and developer apps.
-- **Automatic masking** (`iconback`, `iconmask`, `iconupon`) so apps without a custom icon get the same frosted-glass treatment.
-- **Built-in intro and apply instructions** in the app.
-- **No permissions, no network access, no ads, and no analytics.**
-
-| | |
+| Detail | Value |
 |---|---|
 | Package | `com.frostglass.dark108` |
-| Version | 2.0.4 (versionCode 6) |
-| Minimum Android | 7.0 (API 24) |
+| Version | 2.0.4 (version code 6) |
+| Minimum Android | Android 7.0 (API 24) |
 | Target SDK | 34 |
 | APK size | 9.41 MiB |
 
-## Install
+## Download and install
 
-1. Download `Frosted HD Dark 2 IconPack from G1itched.apk` from the Releases section of this repository or from the `releases/` folder.
-2. Open the APK on your phone and install it. You may need to allow installs from your browser or file manager.
-3. Open the app once to see the intro and apply instructions.
+Download **Frosted HD Dark 2 IconPack from G1itched.apk** from the repository's [Releases](../../releases) page or the `releases/` directory.
 
-## Apply in Lawnchair
+Open the APK on your Android device and install it. Android may ask you to allow installation from the app you used to download the file. Open the icon pack once installation is complete to view its instructions.
 
-1. Long-press your Lawnchair home screen.
-2. Tap **Home settings → General → Icon pack**.
-3. Select **Frosted HD Dark 2 IconPack**.
+## Applying the icons
 
-For one app only: long-press the app → **Edit** → tap its icon → choose **Frosted HD Dark 2 IconPack**.
+### Lawnchair
 
-## Compatibility
+1. Long-press an empty area on the home screen.
+2. Open **Home settings → General → Icon pack**.
+3. Choose **Frosted HD Dark 2 IconPack**.
 
-Lawnchair is the reference launcher and the one used for testing. The manifest also declares 22 intent filters covering 16 launcher formats (ADW, Nova, Apex, GO, Zero, Atom, TSF, Smart, Sony, Ion, mLauncher, Solo, Lawnchair Legacy, Moto, V, Nine, Turbo, +HOME, OnePlus and Projectivy pickers), so most launchers that support the ADW format can find the pack on their own.
+To change one icon, long-press the app, choose **Edit**, tap its icon, and select the pack.
 
-**67 launchers work out of the box**, 3 more need a one-time workaround (70 total), and 11 popular launchers have no icon-pack support at all. The full evidence-backed list, including what cannot work and why, is in [docs/LAUNCHER-COMPATIBILITY.md](docs/LAUNCHER-COMPATIBILITY.md).
+### Other launchers
+
+The manifest includes intent filters for several launcher icon-pack formats. Launcher support varies: some launchers can apply the pack directly, some require a manual icon-picker step, and some do not support third-party icon packs. See [Launcher compatibility](docs/LAUNCHER-COMPATIBILITY.md) for the current list and notes.
+
+Lawnchair is the launcher used as the main reference during testing.
 
 ## Build from source
 
 ### Gradle
 
-Requires JDK 17, Android SDK 34, and Gradle 8.7.
+The Gradle build uses JDK 17, Android SDK 34, and Gradle 8.7.
 
 ```sh
 gradle assembleDebug
-# app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The GitHub Actions workflow in `.github/workflows/build.yml` runs this build on every push and uploads the debug APK as an artifact.
+The debug APK is written to:
 
-### Shell build (no Gradle)
+```
+app/build/outputs/apk/debug/app-debug.apk
+```
 
-`build.sh` uses `aapt2`, `d8`, `apksigner`, `javac`, `keytool`, and `python3` directly.
+The workflow in `.github/workflows/build.yml` also runs a debug build on pushes and uploads the result as a GitHub Actions artifact.
+
+### Shell build
+
+A separate build script is provided for environments where a Gradle build is not being used. It calls Android build tools directly.
+
+Required tools include `aapt2`, `d8`, `apksigner`, `javac`, `keytool`, and `python3`.
 
 ```sh
-ANDROID_SDK_ROOT=/path/to/android-sdk ./build.sh
-# build/Frosted HD Dark 2 IconPack from G1itched.apk
+ANDROID_SDK_ROOT=/path/to/android-sdk sh build.sh
 ```
 
-On Termux or another environment without `/usr/bin/env`, run `sh build.sh` instead.
+The generated APK is placed in the `build/` directory. If `debug.keystore` is not present in the repository root, the script creates one. A newly generated key will not match an existing installation's signing key, so Android may not accept it as an update.
 
-The script looks for `debug.keystore` in the repository root. If it is missing, a new debug keystore is generated, which means the new APK will not update an existing install. The APK in `releases/` was built with this script against the Android 15 (API 35) platform.
+## APK signing
 
-## Signing and updates
-
-The published APK is signed with an **Android debug certificate**:
+The APK currently published in this repository is signed with an Android debug certificate. Its SHA-256 certificate fingerprint is:
 
 ```
-SHA-256: FA:E3:21:C8:6E:59:AE:9D:0F:7F:19:A2:AE:2F:56:AF:97:CD:9F:2C:2F:AA:74:25:69:0B:56:11:D2:25:CA:90
+FA:E3:21:C8:6E:59:AE:9D:0F:7F:19:A2:AE:2F:56:AF:97:CD:9F:2C:2F:AA:74:25:69:0B:56:11:D2:25:CA:90
 ```
 
-This is fine for sideloading, but it is not a Play Store signing key. Keep your `debug.keystore` private and backed up — future updates must use the same key or Android will refuse to install them over an existing copy. `debug.keystore`, `*.jks`, and `*.keystore` are gitignored and are not published in this repository.
+This key is suitable for testing and sideloading, not Play Store distribution. Keep the signing keystore private and backed up if you plan to publish updates. Android requires updates to be signed with the same key as the installed app.
 
-## Project layout
+Keystore files are excluded from Git.
+
+## Repository layout
 
 ```
-app/                                  Android app source
-app/src/main/res/drawable-nodpi/      120 icons + mask and back layers
-app/src/main/res/xml/appfilter.xml    311 component mappings
-app/src/main/assets/appfilter.xml     asset copy of the mappings
-.github/workflows/build.yml           CI debug build
-build.sh, zipalign.py                 no-Gradle APK builder
-releases/                             signed APK and SHA-256 checksum
-docs/                                 app icon and preview image
+app/                                  Android application source
+app/src/main/res/drawable-nodpi/      Icon artwork and mask layers
+app/src/main/res/xml/appfilter.xml    Launcher component mappings
+app/src/main/assets/appfilter.xml    Asset copy of the mappings
+.github/workflows/build.yml           GitHub Actions build workflow
+build.sh, zipalign.py                 Shell build tools
+releases/                             APK and checksum
+docs/                                 Preview and launcher compatibility notes
 ```
 
-## Credits and license
+## Credits and licensing
 
-Frosted HD Dark 2 is maintained by **G1itched** and built on the **Frostglass Dark** icon set.
+The project is maintained by **G1itched** and uses artwork from the **Frostglass Dark** icon set.
 
-The source code and build scripts are released under the [MIT License](LICENSE). Icon artwork is not relicensed by this repository; rights remain with the original creator(s). See [NOTICE.md](NOTICE.md).
+The [MIT License](LICENSE) applies to the source code, build scripts, and documentation in this repository. It does not change the licensing of the icon artwork. See [NOTICE.md](NOTICE.md) for the artwork notice.
